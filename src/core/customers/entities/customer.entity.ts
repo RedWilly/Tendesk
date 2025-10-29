@@ -1,9 +1,11 @@
+import { Conversation } from '../../conversations/entities/conversation.entity';
 import { Organization } from '../../organizations/entities/organization.entity';
 import {
   Column,
   CreateDateColumn,
   Entity,
   ManyToOne,
+  OneToMany,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
@@ -21,6 +23,9 @@ export class Customer {
 
   @ManyToOne(() => Organization, (organization) => organization.customers)
   organization: Organization;
+
+  @OneToMany(() => Conversation, (conversation) => conversation.customer)
+  conversations: Conversation[];
 
   @Column({ type: 'jsonb', default: [] })
   platformIdentities: any[];

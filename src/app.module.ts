@@ -7,6 +7,10 @@ import { OrganizationsModule } from './core/organizations/organizations.module';
 import { AgentsModule } from './core/agents/agents.module';
 import { TeamsModule } from './core/teams/teams.module';
 import { CustomersModule } from './core/customers/customers.module';
+import { ConversationsModule } from './core/conversations/conversations.module';
+import { ChannelsModule } from './core/channels/channels.module';
+import { MessagesModule } from './core/messages/messages.module';
+import { AuthModule } from './auth/auth.module';
 
 @Module({
   imports: [
@@ -31,6 +35,10 @@ import { CustomersModule } from './core/customers/customers.module';
     AgentsModule,
     TeamsModule,
     CustomersModule,
+    ConversationsModule,
+    ChannelsModule,
+    MessagesModule,
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [AppService],

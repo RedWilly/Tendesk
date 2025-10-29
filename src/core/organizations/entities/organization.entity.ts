@@ -1,4 +1,6 @@
 import { Agent } from '../../agents/entities/agent.entity';
+import { Channel } from '../../channels/entities/channel.entity';
+import { Conversation } from '../../conversations/entities/conversation.entity';
 import { Customer } from '../../customers/entities/customer.entity';
 import { Team } from '../../teams/entities/team.entity';
 import {
@@ -26,6 +28,12 @@ export class Organization {
 
   @OneToMany(() => Customer, (customer) => customer.organization)
   customers: Customer[];
+
+  @OneToMany(() => Channel, (channel) => channel.organization)
+  channels: Channel[];
+
+  @OneToMany(() => Conversation, (conversation) => conversation.organization)
+  conversations: Conversation[];
 
   @CreateDateColumn()
   createdAt: Date;
