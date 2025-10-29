@@ -3,7 +3,8 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import * as bcrypt from 'bcrypt';
 import { Agent } from './entities/agent.entity';
-import { CreateAgentDto } from './dto/create-agent.dto'; // This DTO will be created later
+import { CreateAgentDto } from './dto/create-agent.dto';
+import { UpdateAgentDto } from './dto/update-agent.dto';
 
 @Injectable()
 export class AgentsService {
@@ -26,5 +27,26 @@ export class AgentsService {
     });
 
     return this.agentsRepository.save(newAgent);
+  }
+
+  findAll(): Promise<Agent[]> {
+    return this.agentsRepository.find();
+  }
+
+  findOne(id: string): Promise<Agent | null> {
+    return this.agentsRepository.findOneBy({ id });
+  }
+
+  async update(id: string, updateAgentDto: UpdateAgentDto): Promise<Agent | null> {
+    if (updateAgentDto.password) {
+      const salt = await bcrypt.genSalt();
+      updateAgentDto.password = await bcrypt.hash(updateAgentDto.password, salt);
+    }
+    await this.agentsRepository.update(id, updateAgentDto);
+    return this.findOne(id);
+  }
+
+  async remove(id: string): Promise<void> {
+    await this.agentsRepository.delete(id);
   }
 }

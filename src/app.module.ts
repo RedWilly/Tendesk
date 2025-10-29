@@ -11,6 +11,7 @@ import { ConversationsModule } from './core/conversations/conversations.module';
 import { ChannelsModule } from './core/channels/channels.module';
 import { MessagesModule } from './core/messages/messages.module';
 import { AuthModule } from './auth/auth.module';
+import { EventsModule } from './events/events.module';
 
 @Module({
   imports: [
@@ -39,6 +40,7 @@ import { AuthModule } from './auth/auth.module';
     ChannelsModule,
     MessagesModule,
     AuthModule,
+    EventsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
