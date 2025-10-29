@@ -1,4 +1,5 @@
 import { Agent } from '../../agents/entities/agent.entity';
+import { Customer } from '../../customers/entities/customer.entity';
 import { Team } from '../../teams/entities/team.entity';
 import {
   Column,
@@ -22,6 +23,9 @@ export class Organization {
 
   @OneToMany(() => Team, (team) => team.organization)
   teams: Team[];
+
+  @OneToMany(() => Customer, (customer) => customer.organization)
+  customers: Customer[];
 
   @CreateDateColumn()
   createdAt: Date;
