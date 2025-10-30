@@ -10,6 +10,7 @@ import { MessagesService } from '../../messages/messages.service';
 import { CreateLiveChatMessageDto } from './dto/create-live-chat-message.dto';
 import { ChannelAdapter } from '../channel-adapter.interface';
 import { Message } from '../../messages/entities/message.entity';
+import { LivechatGateway } from './livechat.gateway';
 
 @Injectable()
 export class LivechatAdapter implements ChannelAdapter {
@@ -18,6 +19,7 @@ export class LivechatAdapter implements ChannelAdapter {
     private readonly customersService: CustomersService,
     private readonly conversationsService: ConversationsService,
     private readonly messagesService: MessagesService,
+    private readonly livechatGateway: LivechatGateway,
   ) {}
 
   async receiveMessage(payload: CreateLiveChatMessageDto): Promise<void> {
@@ -37,10 +39,23 @@ export class LivechatAdapter implements ChannelAdapter {
     });
   }
 
-  sendMessage(message: Message): Promise<void> {
-    // This will be implemented later, using a WebSocket gateway.
-    console.log('Sending message to livechat widget:', message);
-    return Promise.resolve();
+  async sendMessage(message: Message): Promise<void> {
+    const conversation = await this.conversationsService.findOne(message.conversation.id);
+    if (!conversation) {
+      throw new Error(`Conversation not found for message ${message.id}`);
+    }
+
+    const customer = conversation.customer;
+    const platformIdentity = customer.platformIdentities.find(
+      (id: any) => id.platform === 'livechat',
+    );
+
+    if (platformIdentity) {
+      const visitorId = platformIdentity.identifier;
+      this.livechatGateway.sendMessageToVisitor(visitorId, message);
+    } else {
+      console.error(`Could not find livechat visitorId for customer ${customer.id}`);
+    }
   }
 
   private async findOrCreateCustomer(

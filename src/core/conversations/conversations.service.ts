@@ -23,7 +23,7 @@ export class ConversationsService {
   }
 
   findOne(id: string): Promise<Conversation | null> {
-    return this.conversationsRepository.findOne({ where: { id }, relations: ['organization'] });
+    return this.conversationsRepository.findOne({ where: { id }, relations: ['organization', 'customer', 'channel'] });
   }
 
   findOpenByCustomerAndChannel(customerId: string, channelId: string): Promise<Conversation | null> {

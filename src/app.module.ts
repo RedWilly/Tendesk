@@ -17,6 +17,7 @@ import { QueueModule } from './queue/queue.module';
 import { ChannelAdaptersModule } from './core/channel-adapters/channel-adapters.module';
 import { JwtModule } from '@nestjs/jwt';
 import { EventEmitterModule } from '@nestjs/event-emitter';
+import { OutboundModule } from './outbound/outbound.module';
 
 @Module({
   imports: [
@@ -62,9 +63,9 @@ import { EventEmitterModule } from '@nestjs/event-emitter';
     WebhooksModule,
     QueueModule,
     ChannelAdaptersModule,
+    OutboundModule,
   ],
   controllers: [AppController],
   providers: [AppService],
 })
 export class AppModule {}
-
