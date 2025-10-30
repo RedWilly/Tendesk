@@ -2,13 +2,13 @@ import { Injectable } from '@nestjs/common';
 import { ChannelsService } from '../channels/channels.service';
 import { ChannelType } from '../channels/entities/channel.entity';
 import { ChannelAdapter } from './channel-adapter.interface';
-import { LiveChatAdapter } from './livechat.adapter';
+import { LivechatAdapter } from './livechat/livechat.adapter';
 
 @Injectable()
 export class ChannelAdapterFactory {
   constructor(
     private readonly channelsService: ChannelsService,
-    private readonly liveChatAdapter: LiveChatAdapter,
+    private readonly livechatAdapter: LivechatAdapter,
   ) {}
 
   async getAdapter(channelId: string): Promise<ChannelAdapter> {
@@ -19,7 +19,7 @@ export class ChannelAdapterFactory {
 
     switch (channel.type) {
       case ChannelType.LIVECHAT:
-        return this.liveChatAdapter;
+        return this.livechatAdapter;
       // Add other channel types here
       default:
         throw new Error('Unsupported channel type');

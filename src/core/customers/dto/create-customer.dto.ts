@@ -1,4 +1,4 @@
-import { IsEmail, IsNotEmpty, IsOptional, IsString, IsUUID } from 'class-validator';
+import { IsArray, IsEmail, IsNotEmpty, IsOptional, IsString, IsUUID } from 'class-validator';
 
 export class CreateCustomerDto {
   @IsString()
@@ -11,4 +11,8 @@ export class CreateCustomerDto {
 
   @IsUUID()
   organizationId: string;
+
+  @IsArray()
+  @IsOptional()
+  platformIdentities?: { platform: string; identifier: string }[];
 }

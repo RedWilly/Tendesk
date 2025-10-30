@@ -1,9 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { In, Repository } from 'typeorm';
 import { CreateConversationDto } from './dto/create-conversation.dto';
 import { UpdateConversationDto } from './dto/update-conversation.dto';
-import { Conversation } from './entities/conversation.entity';
+import { Conversation, ConversationStatus } from './entities/conversation.entity';
 import { Message } from '../messages/entities/message.entity';
 
 @Injectable()
@@ -24,6 +24,16 @@ export class ConversationsService {
 
   findOne(id: string): Promise<Conversation | null> {
     return this.conversationsRepository.findOne({ where: { id }, relations: ['organization'] });
+  }
+
+  findOpenByCustomerAndChannel(customerId: string, channelId: string): Promise<Conversation | null> {
+    return this.conversationsRepository.findOne({
+      where: {
+        customer: { id: customerId },
+        channel: { id: channelId },
+        status: In([ConversationStatus.OPEN, ConversationStatus.PENDING]),
+      },
+    });
   }
 
   async update(id: string, updateConversationDto: UpdateConversationDto): Promise<Conversation | null> {

@@ -16,9 +16,11 @@ import { WebhooksModule } from './webhooks/webhooks.module';
 import { QueueModule } from './queue/queue.module';
 import { ChannelAdaptersModule } from './core/channel-adapters/channel-adapters.module';
 import { JwtModule } from '@nestjs/jwt';
+import { EventEmitterModule } from '@nestjs/event-emitter';
 
 @Module({
   imports: [
+    EventEmitterModule.forRoot(),
     ConfigModule.forRoot({
       isGlobal: true,
     }),
@@ -31,6 +33,7 @@ import { JwtModule } from '@nestjs/jwt';
         username: configService.get<string>('DB_USERNAME'),
         password: configService.get<string>('DB_PASSWORD'),
         database: configService.get<string>('DB_DATABASE'),
+        ssl: { rejectUnauthorized: false }, // Required for cloud databases like Neon
         autoLoadEntities: true,
         synchronize: true, // DEV only, do not use in PROD
       }),

@@ -1,5 +1,7 @@
 import { Injectable, OnModuleInit } from '@nestjs/common';
+import { OnEvent } from '@nestjs/event-emitter';
 import { ChannelAdapterFactory } from '../core/channel-adapters/channel-adapter.factory';
+import { CreateLiveChatMessageDto } from '../core/channel-adapters/livechat/dto/create-live-chat-message.dto';
 
 @Injectable()
 export class QueueService implements OnModuleInit {
@@ -10,6 +12,11 @@ export class QueueService implements OnModuleInit {
 
   onModuleInit() {
     this.processJobs();
+  }
+
+  @OnEvent('livechat.message.received')
+  handleLiveChatMessageReceived(payload: CreateLiveChatMessageDto) {
+    this.addJob({ channelId: payload.channelId, payload });
   }
 
   addJob(job: any) {

@@ -25,9 +25,25 @@ export class CustomersService {
     return this.customersRepository.findOneBy({ id });
   }
 
+  findOneByPlatformIdentifier(platform: string, identifier: string): Promise<Customer | null> {
+    return this.customersRepository
+      .createQueryBuilder('customer')
+      .where("customer.platformIdentities @> :platformIdentity", {
+        platformIdentity: [{ platform, identifier }],
+      })
+      .getOne();
+  }
+
   async update(id: string, updateCustomerDto: UpdateCustomerDto): Promise<Customer | null> {
-    await this.customersRepository.update(id, updateCustomerDto);
-    return this.findOne(id);
+    const customer = await this.findOne(id);
+    if (!customer) {
+      return null;
+    }
+
+    // Merge the incoming data into the fetched customer entity
+    this.customersRepository.merge(customer, updateCustomerDto);
+
+    return this.customersRepository.save(customer);
   }
 
   async remove(id: string): Promise<void> {

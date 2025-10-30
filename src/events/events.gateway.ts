@@ -1,7 +1,10 @@
+import { OnEvent } from '@nestjs/event-emitter';
 import { OnGatewayConnection, OnGatewayDisconnect, OnGatewayInit, SubscribeMessage, WebSocketGateway, WebSocketServer } from '@nestjs/websockets';
 import { Server, Socket } from 'socket.io';
 import { JwtService } from '@nestjs/jwt';
 import { ConfigService } from '@nestjs/config';
+import { Conversation } from '../core/conversations/entities/conversation.entity';
+import { Message } from '../core/messages/entities/message.entity';
 
 @WebSocketGateway()
 export class EventsGateway implements OnGatewayInit, OnGatewayConnection, OnGatewayDisconnect {
@@ -44,5 +47,10 @@ export class EventsGateway implements OnGatewayInit, OnGatewayConnection, OnGate
   @SubscribeMessage('message')
   handleMessage(client: any, payload: any): string {
     return 'Hello world!';
+  }
+
+  @OnEvent('message.created')
+  handleMessageCreated({ conversation, savedMessage }: { conversation: Conversation; savedMessage: Message }) {
+    this.server.to(`organization:${conversation.organization.id}`).emit('message:new', savedMessage);
   }
 }

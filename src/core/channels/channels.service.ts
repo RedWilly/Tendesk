@@ -22,7 +22,7 @@ export class ChannelsService {
   }
 
   findOne(id: string): Promise<Channel | null> {
-    return this.channelsRepository.findOneBy({ id });
+    return this.channelsRepository.findOne({ where: { id }, relations: ['organization'] });
   }
 
   async update(id: string, updateChannelDto: UpdateChannelDto): Promise<Channel | null> {
