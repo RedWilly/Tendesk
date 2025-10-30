@@ -37,11 +37,15 @@ export class TeamsService {
     if (!team) {
       return null;
     }
-    if (updateTeamDto.agentIds) {
-      const agents = await this.agentsRepository.findBy({ id: In(updateTeamDto.agentIds) });
+
+    const { agentIds, ...restOfDto } = updateTeamDto;
+    Object.assign(team, restOfDto);
+
+    if (agentIds) {
+      const agents = await this.agentsRepository.findBy({ id: In(agentIds) });
       team.agents = agents;
     }
-    Object.assign(team, updateTeamDto);
+
     return this.teamsRepository.save(team);
   }
 

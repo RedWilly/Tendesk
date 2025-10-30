@@ -15,6 +15,7 @@ import { EventsModule } from './events/events.module';
 import { WebhooksModule } from './webhooks/webhooks.module';
 import { QueueModule } from './queue/queue.module';
 import { ChannelAdaptersModule } from './core/channel-adapters/channel-adapters.module';
+import { JwtModule } from '@nestjs/jwt';
 
 @Module({
   imports: [
@@ -34,6 +35,17 @@ import { ChannelAdaptersModule } from './core/channel-adapters/channel-adapters.
         synchronize: true, // DEV only, do not use in PROD
       }),
       inject: [ConfigService],
+    }),
+    JwtModule.registerAsync({
+      imports: [ConfigModule],
+      useFactory: async (configService: ConfigService) => ({
+        secret: configService.get<string>('JWT_SECRET'),
+        signOptions: {
+          expiresIn: parseInt(configService.get<string>('JWT_EXPIRATION_TIME', '3600')),
+        },
+      }),
+      inject: [ConfigService],
+      global: true,
     }),
     OrganizationsModule,
     AgentsModule,

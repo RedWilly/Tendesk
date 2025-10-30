@@ -38,11 +38,15 @@ export class AgentsService {
   }
 
   async update(id: string, updateAgentDto: UpdateAgentDto): Promise<Agent | null> {
-    if (updateAgentDto.password) {
+    const { password, ...restOfDto } = updateAgentDto;
+    const updatePayload: Partial<Agent> = { ...restOfDto };
+
+    if (password) {
       const salt = await bcrypt.genSalt();
-      updateAgentDto.password = await bcrypt.hash(updateAgentDto.password, salt);
+      updatePayload.passwordHash = await bcrypt.hash(password, salt);
     }
-    await this.agentsRepository.update(id, updateAgentDto);
+
+    await this.agentsRepository.update(id, updatePayload);
     return this.findOne(id);
   }
 
