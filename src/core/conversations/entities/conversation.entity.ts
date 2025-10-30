@@ -62,6 +62,9 @@ export class Conversation {
   messages: Message[];
 
   @CreateDateColumn()
+  lastMessageAt: Date;
+
+  @CreateDateColumn()
   createdAt: Date;
 
   @UpdateDateColumn()

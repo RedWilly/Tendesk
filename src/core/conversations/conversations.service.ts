@@ -36,6 +36,6 @@ export class ConversationsService {
   }
 
   async updateLastMessage(conversationId: string, message: Message): Promise<void> {
-    await this.conversationsRepository.update(conversationId, { });
+    await this.conversationsRepository.update(conversationId, { lastMessageAt: message.createdAt });
   }
 }

@@ -12,6 +12,9 @@ import { ChannelsModule } from './core/channels/channels.module';
 import { MessagesModule } from './core/messages/messages.module';
 import { AuthModule } from './auth/auth.module';
 import { EventsModule } from './events/events.module';
+import { WebhooksModule } from './webhooks/webhooks.module';
+import { QueueModule } from './queue/queue.module';
+import { ChannelAdaptersModule } from './core/channel-adapters/channel-adapters.module';
 
 @Module({
   imports: [
@@ -41,6 +44,9 @@ import { EventsModule } from './events/events.module';
     MessagesModule,
     AuthModule,
     EventsModule,
+    WebhooksModule,
+    QueueModule,
+    ChannelAdaptersModule,
   ],
   controllers: [AppController],
   providers: [AppService],
